@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 모든 접근은 Cloud Functions(관리자 SDK)를 통해서만 이뤄지므로
+    // 클라이언트에서의 직접 접근은 전부 차단한다.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

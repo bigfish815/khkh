@@ -42,11 +42,46 @@ npm run dev             # http://localhost:5173
 ## 폴더 구조
 
 ```
-server/   Express API + SQLite DB (자동 생성: server/data/app.db)
-client/   React 프론트엔드
+server/     Express API + SQLite DB — 로컬 개발용 & Render 배포용
+functions/  Firebase Cloud Functions API (Firestore) — Firebase 배포용
+client/     React 프론트엔드 (두 배포 방식에서 공용)
 ```
 
-## 인터넷에 배포하기 (Render)
+## 인터넷에 배포하기 (Firebase) — 권장
+
+Firebase 프로젝트(`bigfish815-backend`)에 Hosting + Cloud Functions + Firestore로 배포합니다.
+배포 후 주소: `https://bigfish815-backend.web.app`
+
+### 사전 준비 (Firebase 콘솔에서, 한 번만)
+
+1. **Blaze 요금제로 업그레이드** — 콘솔 왼쪽 하단 [업그레이드] 버튼.
+   Cloud Functions 배포와 Claude API 호출에 필수입니다. 사용량 기반 과금이라 학급 규모에서는 거의 0원이지만 카드 등록이 필요해요.
+2. **Firestore 데이터베이스 만들기** — 콘솔 → 빌드 → Firestore Database → [데이터베이스 만들기] → 위치 `asia-northeast3(서울)` → 프로덕션 모드로 시작.
+
+### 내 컴퓨터에서 (터미널)
+
+```bash
+# 1. Node.js LTS 설치 (https://nodejs.org) 후 Firebase CLI 설치
+npm install -g firebase-tools
+
+# 2. 로그인 (브라우저가 열리면 Firebase 프로젝트가 있는 구글 계정으로)
+firebase login
+
+# 3. 저장소 받기
+git clone https://github.com/bigfish815/khkh.git
+cd khkh
+
+# 4. Claude API 키를 시크릿으로 등록 (프롬프트에 키 값 붙여넣기)
+firebase functions:secrets:set ANTHROPIC_API_KEY
+
+# 5. 배포! (프론트 빌드 → 함수 빌드 → 업로드까지 자동)
+firebase deploy
+```
+
+배포가 끝나면 `Hosting URL: https://bigfish815-backend.web.app` 이 출력됩니다.
+태블릿·휴대폰 어디서든 이 주소로 접속하면 됩니다. 코드가 바뀌면 `firebase deploy`만 다시 실행하세요.
+
+## 인터넷에 배포하기 (Render) — 대안
 
 저장소에 포함된 `render.yaml` 설정으로 [Render](https://render.com)에 바로 배포할 수 있습니다.
 
