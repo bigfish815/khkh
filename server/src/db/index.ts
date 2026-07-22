@@ -5,7 +5,8 @@ import { fileURLToPath } from "node:url";
 import { TOPICS } from "./topics.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const dataDir = path.join(__dirname, "..", "..", "data");
+// DATA_DIR: 배포 환경에서 영구 디스크 마운트 경로를 지정할 때 사용 (예: /var/data)
+const dataDir = process.env.DATA_DIR ?? path.join(__dirname, "..", "..", "data");
 if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
 
 export const db = new Database(path.join(dataDir, "app.db"));

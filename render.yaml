@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: writing-app
+    runtime: node
+    plan: free
+    buildCommand: cd client && npm ci && npm run build && cd ../server && npm ci && npm run build
+    startCommand: cd server && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.12.0
+      - key: ANTHROPIC_API_KEY
+        sync: false
